@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Register - Ezzy Learn</title>
+    <link rel="stylesheet" href="stylesheet.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Register for a Course</h1>
+      <nav>
+        <a href="index.html">Home</a>
+      </nav>
+    </header>
+    <section class="registration-section">
+      <form class="registration-form" id="regForm">
+        <label for="fullname">Full Name:</label>
+        <input type="text" id="fullname" name="fullname" required />
+        <label for="email">Email:</label>
+        <input type="email" id="email" name="email" required />
+        <label for="course">Select Course:</label>
+        <select id="course" name="course" required>
+          <option value="">--Select--</option>
+          <option>Web Development</option>
+          <option>Python Programming</option>
+          <option>JavaScript</option>
+          <option>Data Science</option>
+          <option>Cloud Computing</option>
+          <option>Cybersecurity</option>
+          <option>UI/UX Design</option>
+          <option>Mobile App Development</option>
+          <option>ICAN</option>
+          <option>ATWAS</option>
+          <option>Financial Accounting</option>
+          <option>Bookkeeping</option>
+          <option>Taxation</option>
+          <option>Financial Analysis</option>
+          <option>Electrical Engineering</option>
+          <option>Mechanical Engineering</option>
+          <option>Civil Engineering</option>
+          <option>Engineering Mathematics</option>
+          <option>Paint Production</option>
+          <option>Industrial Paint Formulation</option>
+          <option>Color Mixing</option>
+          <option>Quality Control</option>
+          <option>Safety Procedures</option>
+          <option>Project Management</option>
+          <option>PMP Prep</option>
+        </select>
+        <label for="currency">Currency:</label>
+        <select id="currency" name="currency" required>
+          <option value="">--Select--</option>
+          <option value="ngn">Naira (₦)</option>
+          <option value="usd">US Dollar ($)</option>
+        </select>
+        <label>Payment Method:</label>
+        <div class="payment-options">
+          <label
+            ><input type="radio" name="payment" value="paystack" required />
+            Paystack (NGN)</label
+          >
+          <label
+            ><input type="radio" name="payment" value="flutterwave" required />
+            Flutterwave (NGN/USD)</label
+          >
+          <label
+            ><input type="radio" name="payment" value="stripe" required />
+            Stripe (USD)</label
+          >
+          <label
+            ><input type="radio" name="payment" value="paypal" required />
+            PayPal (USD)</label
+          >
+          <label
+            ><input type="radio" name="payment" value="coinbase" required />
+            Crypto (Coinbase Commerce)</label
+          >
+        </div>
+        <button type="submit">Register & Pay</button>
+      </form>
+      <div class="payment-info">
+        <h3>Payment Options</h3>
+        <ul>
+          <li>
+            <strong>Paystack (NGN):</strong> Accepts Nigerian cards and bank
+            payments.
+          </li>
+          <li>
+            <strong>Flutterwave (NGN/USD):</strong> Accepts cards, bank, and
+            mobile money in NGN and USD.
+          </li>
+          <li>
+            <strong>Stripe (USD):</strong> Accepts international cards in USD.
+          </li>
+          <li>
+            <strong>PayPal (USD):</strong> Accepts PayPal payments in USD.
+          </li>
+          <li>
+            <strong>Coinbase Commerce (Crypto):</strong> Accepts Bitcoin,
+            Ethereum, and other cryptocurrencies.
+          </li>
+        </ul>
+        <p>
+          After selecting your payment method and submitting the form, you will
+          be redirected to the appropriate payment gateway.
+        </p>
+      </div>
+    </section>
+    <footer>
+      <p>&copy; 2025 Ezzy Learn. All rights reserved.</p>
+    </footer>
+    <script>
+      document.getElementById("regForm").onsubmit = function (e) {
+        e.preventDefault();
+        const name = document.getElementById("fullname").value;
+        const email = document.getElementById("email").value;
+        const course = document.getElementById("course").value;
+        const currency = document.getElementById("currency").value;
+        const payment = document.querySelector(
+          'input[name="payment"]:checked'
+        ).value;
+        // Replace the following keys/links with your real merchant/payment details
+        if (payment === "paystack") {
+          // Example: redirect to Paystack payment page
+          window.open("https://paystack.com/pay/YOUR-PAYSTACK-LINK", "_blank");
+        } else if (payment === "flutterwave") {
+          window.open(
+            "https://flutterwave.com/pay/YOUR-FLUTTERWAVE-LINK",
+            "_blank"
+          );
+        } else if (payment === "stripe") {
+          window.open("https://buy.stripe.com/YOUR-STRIPE-LINK", "_blank");
+        } else if (payment === "paypal") {
+          window.open(
+            "https://www.paypal.com/paypalme/YOUR-PAYPAL-USERNAME",
+            "_blank"
+          );
+        } else if (payment === "coinbase") {
+          window.open(
+            "https://commerce.coinbase.com/checkout/YOUR-COINBASE-LINK",
+            "_blank"
+          );
+        } else {
+          alert("Please select a valid payment method.");
+        }
+      };
+    </script>
+  </body>
+</html>
